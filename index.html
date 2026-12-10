@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c35"><link rel="manifest" href="manifest.json">
+<title>MANIK LINK</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0b1222;color:#eef4ff;font-family:system-ui,Arial,sans-serif}
+header{padding:22px 18px;background:#101c35;border-bottom:1px solid #263958}h1{margin:0;font-size:26px;letter-spacing:1px}header p{margin:5px 0 0;color:#a9bddb;font-size:13px}
+main{max-width:720px;margin:auto;padding:16px}.card{background:#14223b;border:1px solid #2b4164;border-radius:16px;padding:16px;margin:13px 0}
+h2{font-size:17px;margin:0 0 12px}.status{padding:10px 12px;border-radius:10px;background:#203653;color:#cfe2ff;font-size:14px}
+button{border:0;border-radius:11px;padding:13px 15px;background:#2878e5;color:white;font-weight:700;font-size:15px;margin:5px 3px 5px 0}
+button.alt{background:#30445f}button.danger{background:#a83b48}button:disabled{opacity:.45}
+textarea{width:100%;min-height:115px;background:#091426;color:#d9e8ff;border:1px solid #3b5275;border-radius:10px;padding:10px;font-size:12px;overflow-wrap:anywhere}
+video{width:100%;background:#05080f;border-radius:12px;max-height:300px;object-fit:cover}
+label{display:block;font-size:13px;color:#bdd0ea;margin:10px 0 5px}.hint{font-size:12px;line-height:1.5;color:#a9bddb}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1;min-width:125px}
+footer{text-align:center;color:#7188aa;font-size:12px;padding:20px}
+</style></head>
+<body>
+<header><h1>MANIK LINK</h1><p>লোকাল নেটওয়ার্কে ব্যক্তিগত অডিও ও ভিডিও কল — পরীক্ষামূলক সংস্করণ</p></header>
+<main>
+<div class="card"><div id="status" class="status">প্রস্তুত। দুই ফোন একই Wi-Fi / Hotspot-এ যুক্ত করুন।</div>
+<p class="hint">এই প্রাথমিক সংস্করণে কল চালু করতে দুই ফোনের মধ্যে সংযোগ কোড কপি করে আদান-প্রদান করতে হবে। একই Wi-Fi/হটস্পটে থাকুন।</p></div>
+<div class="card"><h2>১. ক্যামেরা ও মাইক্রোফোন</h2>
+<div class="row"><button id="mediaBtn">ক্যামেরা/মাইক চালু</button><button class="alt" id="stopBtn">মিডিয়া বন্ধ</button></div>
+<video id="localVideo" autoplay playsinline muted></video></div>
+<div class="card"><h2>২. নতুন কল শুরু করুন</h2>
+<button id="offerBtn">কলের কোড তৈরি করুন</button>
+<label>আপনার কলের কোড (অন্য ফোনে পাঠান)</label><textarea id="localCode" readonly placeholder="এখানে কোড তৈরি হবে"></textarea>
+<button class="alt" id="copyLocal">কোড কপি</button></div>
+<div class="card"><h2>৩. অন্য ফোনের কোড দিন</h2>
+<label>অন্য ফোন থেকে পাওয়া কোড এখানে পেস্ট করুন</label><textarea id="remoteCode" placeholder="অন্য ফোনের কোড এখানে পেস্ট করুন"></textarea>
+<div class="row"><button id="answerBtn">কলের উত্তর দিন</button><button class="alt" id="acceptBtn">উত্তরের কোড গ্রহণ</button></div>
+<label>উত্তরের কোড (প্রথম ফোনে ফেরত পাঠান)</label><textarea id="answerCode" readonly placeholder="উত্তরের কোড এখানে তৈরি হবে"></textarea>
+<button class="alt" id="copyAnswer">উত্তরের কোড কপি</button></div>
+<div class="card"><h2>৪. অপর পাশের ভিডিও</h2><video id="remoteVideo" autoplay playsinline></video><button class="danger" id="hangupBtn">কল কেটে দিন</button></div>
+<div class="card"><h2>ব্যবহারের নিয়ম</h2><p class="hint">ফোন A: ক্যামেরা/মাইক চালু → “কলের কোড তৈরি করুন” → কোড ফোন B-তে পাঠান।<br>ফোন B: কোড পেস্ট → “কলের উত্তর দিন” → তৈরি হওয়া উত্তর কোড ফোন A-তে পাঠান।<br>ফোন A: উত্তর কোড পেস্ট → “উত্তরের কোড গ্রহণ”। সংযোগ হলে কথা/ভিডিও চলবে।</p>
+<p class="hint">দুই ফোন একই স্থানীয় নেটওয়ার্কে থাকতে হবে। এই সংস্করণে ইন্টারনেট STUN/TURN সার্ভার ব্যবহার করা হয় না; কিছু Wi-Fi/হটস্পটের নেটওয়ার্কে সংযোগ নাও হতে পারে।</p></div>
+</main><footer>MANIK LINK • MVP 0.2 • পরীক্ষামূলক</footer>
+<script src="app.js"></script></body></html>
